@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+output/
+outputs/
+runtime.local.json
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.docx
+!assets/template.docx
