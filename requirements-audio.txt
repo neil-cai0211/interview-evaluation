@@ -1,0 +1,8 @@
+# Tested together on Windows CPU. Install in an isolated environment.
+torch==2.8.0
+torchaudio==2.8.0
+funasr==1.4.28
+modelscope==1.40.3
+av==19.0.2
+soundfile==0.14.0
+lxml>=5,<7
