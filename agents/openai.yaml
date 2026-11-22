@@ -1,0 +1,6 @@
+interface:
+  display_name: "面试转写与评价"
+  short_description: "本地分人转写面试录音，AI判断双方角色并生成标准四维度面试评价"
+  default_prompt: "使用 $interview-evaluation 处理这段面试录音，自动判断角色并生成面试评价。"
+policy:
+  allow_implicit_invocation: true
