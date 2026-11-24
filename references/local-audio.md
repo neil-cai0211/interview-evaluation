@@ -84,11 +84,13 @@ python <skill>/scripts/apply_roles.py --raw <原始JSON> --decisions <roles.json
 }
 ```
 
-示例文本不能进入真实交付；缺失项可为空或省略，不为凑满模板补造事实。姓名只有 `name_confirmed=true` 才写入标题。用户明确给出的结论优先；否则按技能正文的匹配度判断规则处理。
+示例文本不能进入真实交付；缺失项可为空或省略，不为凑满模板补造事实。`professional`、`strengths`、`weaknesses`、`other`合计尽量300字以内，`histories`不计入；必要时可以超出，不硬截断。姓名只有 `name_confirmed=true` 才写入标题。用户明确给出的结论优先；否则按技能正文的匹配度判断规则处理。
 
 ```text
 python <skill>/scripts/build_evaluation.py --content <评价JSON> --output <新Word路径>
 ```
+
+生成器返回`length_summary`，按上述内容字段的非空白字符估算（含标点，不含标题和履历），供AI核对300字软目标；该估算不等同于Word的精确字数，`over_target`只是提示，不会阻止生成或删除内容。
 
 沿用模板的页面、段落和字体；标题结论始终黄色高亮、红色加粗。脚本结构校验后仍须渲染检查版式；Windows可使用本机Word后台导出PDF再渲染，其他环境使用可用的documents渲染工具。
 

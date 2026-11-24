@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from apply_roles import apply
 from transcribe_audio import normalize
-from build_evaluation import build, NS, W
+from build_evaluation import build, length_summary, NS, W
 
 
 class RoleDecisions(unittest.TestCase):
@@ -83,6 +83,28 @@ class EvaluationTemplate(unittest.TestCase):
                     self.assertEqual(run.find('w:rPr/w:color',NS).get(W('val')), 'EE0000')
                     self.assertIsNotNone(run.find('w:rPr/w:b',NS))
                     self.assertNotIn('不确定姓名', ''.join(xml.xpath('//w:t/text()',namespaces=NS)))
+
+    def test_long_histories_and_title_do_not_consume_body_target(self):
+        content = {'professional':'具备接口测试经验。','strengths':['愿意协商配合。'],
+                   'weaknesses':[],'other':'可接受异地。'}
+        original = length_summary(content)
+        content.update({'histories':['任职经历。'*500], 'position':'很长的岗位名称'*50,
+                        'name':'很长的姓名'*50, 'conclusion':'待定'})
+        self.assertEqual(length_summary(content), original)
+        self.assertFalse(original['over_target'])
+
+    def test_soft_target_does_not_reject_or_truncate_evaluation(self):
+        from lxml import etree as E
+        content = {'conclusion':'待定','professional':'必要分析。'*70+'关键事实末句'}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)/'long.docx'
+            result = build(content, ROOT/'assets/template.docx', output)
+            self.assertTrue(result['length_summary']['over_target'])
+            self.assertTrue(result['length_summary']['advisory_only'])
+            with ZipFile(output) as z:
+                xml = E.fromstring(z.read('word/document.xml'))
+                text = ''.join(xml.xpath('//w:t/text()',namespaces=NS))
+                self.assertIn(content['professional'], text)
 
     def test_annotated_conclusion_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -9,6 +9,18 @@ NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
 W = lambda tag: '{'+NS['w']+'}'+tag
 
 
+def length_summary(content):
+    """Conservative character estimate for the advisory, non-history body target."""
+    total = 0
+    for field in ['professional', 'strengths', 'weaknesses', 'other']:
+        value = content.get(field) or ''
+        text = '；'.join(value) if isinstance(value, list) else value
+        total += sum(not char.isspace() for char in text)
+    return {'characters_excluding_histories': total, 'target': 300,
+            'over_target': total > 300, 'advisory_only': True,
+            'counting': 'Non-whitespace content characters including punctuation; excludes title and histories. Not Word word count.'}
+
+
 def build(content, template, output):
     from lxml import etree as E
     if content.get('conclusion') not in ['通过','待定','不通过']:
@@ -87,7 +99,7 @@ def build(content, template, output):
         if sample_name and sample_name != name and sample_name in text:
             raise ValueError('Template example name remains in the generated document.')
     return {'output': str(output), 'conclusion': content['conclusion'], 'highlight': 'yellow',
-            'name_included': bool(name), 'visual_review_required': True}
+            'name_included': bool(name), 'visual_review_required': True, 'length_summary': length_summary(content)}
 
 
 def main():
