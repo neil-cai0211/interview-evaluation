@@ -92,7 +92,7 @@ Word沿用 [assets/template.docx](assets/template.docx)：
 
 有历史评估样例时，可参考其简短判断和信息取舍；不套用其中的候选人事实或结论，旧分类与新要求冲突时以新要求为准。
 
-具体归类和写法见 [评价分类与精简标准](references/evaluation-writing.md)。
+具体归类和写法见 [评价分类与精简标准](references/evaluation-writing.md)。 素质评价可从学习、沟通、逻辑、内驱、责任、协作、抗压、稳定性及价值观等维度中按证据选择，正反向短评与边界见 [素质维度与表达参考](references/quality-dimensions.md)。
 
 ## 信息边界
 
@@ -110,6 +110,7 @@ Word沿用 [assets/template.docx](assets/template.docx)：
 | [SKILL.md](SKILL.md) | AI使用入口与评价规则 |
 | [references/local-audio.md](references/local-audio.md) | 环境配置、角色判断数据格式和详细命令 |
 | [references/evaluation-writing.md](references/evaluation-writing.md) | 专业/素质分类、精简、去重与证据边界 |
+| [references/quality-dimensions.md](references/quality-dimensions.md) | 素质评价的九类参考维度、正反向短评与判断依据 |
 | [scripts/transcribe_audio.py](scripts/transcribe_audio.py) | 本地中文转写与匿名分人 |
 | [scripts/compare_speakers.py](scripts/compare_speakers.py) | 声音疑点辅助比对 |
 | [scripts/apply_roles.py](scripts/apply_roles.py) | 应用AI角色判断，保留原始标签与修正依据 |
