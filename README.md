@@ -92,7 +92,7 @@ Word沿用 [assets/template.docx](assets/template.docx)：
 
 有历史评估样例时，可参考其简短判断和信息取舍；不套用其中的候选人事实或结论，旧分类与新要求冲突时以新要求为准。
 
-具体归类和写法见 [评价分类与精简标准](references/evaluation-writing.md)。
+具体归类和写法见 [评价分类与精简标准](references/evaluation-writing.md)。其中提供素质评价的思考维度，按岗位和面试内容选择参考，不逐项填写或套用固定评语。
 
 ## 信息边界
 
