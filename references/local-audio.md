@@ -68,7 +68,7 @@ python <skill>/scripts/apply_roles.py --raw <原始JSON> --decisions <roles.json
 
 ## 评价数据与Word
 
-只把候选人的事实与有依据的面试分析写入评价，不能把招聘方介绍的工资当成候选人当前薪资，或把岗位要求当成已具备能力。数字、人名、公司名无法核实则省略；判断角色不等于确认姓名。
+只把候选人的事实与有依据的面试分析写入评价，不能把招聘方介绍的工资当成候选人当前薪资，或把岗位要求当成已具备能力。数字、人名、公司名无法核实则省略；判断角色不等于确认姓名。内容归类与精简按 [评价分类与精简标准](evaluation-writing.md) 执行：专业不足写在 professional；strengths/weaknesses 只写素质层面的判断，不设最低条数。
 
 ```json
 {
@@ -76,10 +76,10 @@ python <skill>/scripts/apply_roles.py --raw <原始JSON> --decisions <roles.json
   "name":"",
   "name_confirmed":false,
   "conclusion":"通过",
-  "professional":"来自候选人回答的专业经历及匹配度分析。",
-  "histories":["仅写有证据的工作履历。"],
-  "strengths":["用面试现象支持的完整优势分析句。"],
-  "weaknesses":["用面试现象支持的完整不足分析句。"],
+  "professional":"来自面试证据的简短知识技能描述，必要时写关键专业不足。",
+  "histories":["有来源的时间、公司、岗位等必要经历事实。"],
+  "strengths":["有行为证据支持的简短素质优势。"],
+  "weaknesses":[],
   "other":"有来源的其他信息。"
 }
 ```
