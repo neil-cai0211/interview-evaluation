@@ -71,7 +71,7 @@ def build(content, template, output):
             result.append(fill(copy.deepcopy(paragraphs[3]), f'{index}）{text}'))
     if content.get('strengths') or content.get('weaknesses'):
         result.append(paragraphs[4])
-    for field, source, prefix in [('strengths',5,'1）优势：'),('weaknesses',6,'2）劣势：')]:
+    for field, source, prefix in [('strengths',5,'1）优点：'),('weaknesses',6,'2）缺点：')]:
         value = content.get(field, [])
         if value:
             text = '；'.join(value) if isinstance(value, list) else value
