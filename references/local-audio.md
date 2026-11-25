@@ -78,7 +78,7 @@ python <skill>/scripts/apply_roles.py --raw <原始JSON> --decisions <roles.json
   "conclusion":"通过",
   "professional":"来自面试证据的简短知识技能描述，必要时写关键专业不足。",
   "histories":["有来源的时间、公司、岗位等必要经历事实。"],
-  "strengths":["有行为证据支持的简短素质优点。"],
+  "strengths":["有行为证据支持的简短素质优势。"],
   "weaknesses":[],
   "other":"有来源的其他信息。"
 }
