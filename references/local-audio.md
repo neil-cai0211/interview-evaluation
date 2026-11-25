@@ -80,11 +80,11 @@ python <skill>/scripts/apply_roles.py --raw <原始JSON> --decisions <roles.json
   "histories":["有来源的时间、公司、岗位等必要经历事实。"],
   "strengths":["有行为证据支持的简短素质优势。"],
   "weaknesses":[],
-  "other":"有来源的其他信息。"
+  "other":"性别、年龄、婚育情况、籍贯、现住址及距离情况、期望薪酬中已明确表述的内容。"
 }
 ```
 
-示例文本不能进入真实交付；缺失项可为空或省略，不为凑满模板补造事实。`professional`、`strengths`、`weaknesses`、`other`合计尽量300字以内，`histories`不计入；必要时可以超出，不硬截断。姓名只有 `name_confirmed=true` 才写入标题。用户明确给出的结论优先；否则按技能正文的匹配度判断规则处理。
+示例文本不能进入真实交付；缺失项可为空或省略，不为凑满模板补造事实。`other`只记指定范围内已表述的内容，未表述的项直接省略，不逐项追问补齐；全部未表述时留空或省略该字段。`professional`、`strengths`、`weaknesses`、`other`合计尽量300字以内，`histories`不计入；必要时可以超出，不硬截断。姓名只有 `name_confirmed=true` 才写入标题。用户明确给出的结论优先；否则按技能正文的匹配度判断规则处理。
 
 ```text
 python <skill>/scripts/build_evaluation.py --content <评价JSON> --output <新Word路径>
